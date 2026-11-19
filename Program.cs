@@ -30,9 +30,49 @@ if(args.Length > 0)
     }
 }
 
-MostarBanner();
+// MostarBanner();
 
-Console.Write("I grese un comando (o 'salir' para terminar):");
+int cantidadProductos = 0;
+decimal valorTotalDelInventario = 0.00m;
+bool sistemaActivo = true;
+string nombreSistema = "Sistema de Gestion De Inventario";
+
+Console.WriteLine("Estado del Sistema");
+Console.WriteLine($"Nombre: {nombreSistema}");
+Console.WriteLine($"Productos Registrados: {cantidadProductos}");
+Console.WriteLine($"Valor total del inventario: {valorTotalDelInventario:N2}");
+Console.WriteLine($"Sistema activo: {(sistemaActivo ? "Si" : "No")}");
+
+Console.Write("Ingresa la cantidad de productos: ");
+string? entradaCantidad = Console.ReadLine();
+
+if(int.TryParse(entradaCantidad, out int nuevaCantidadProducto))
+{
+    Console.WriteLine($"Cantidad valida: {nuevaCantidadProducto}");
+    cantidadProductos = nuevaCantidadProducto;
+}
+else
+{
+    Console.WriteLine("Error: debe ingresar un numero entero");
+}
+
+Console.Write("Ingresa nuevo precio:");
+string? entradaPrecio = Console.ReadLine();
+
+if(decimal.TryParse(entradaPrecio, out decimal nuevoPrecio))
+{
+    Console.WriteLine($"Precio Valido: {nuevoPrecio:N2}");
+    valorTotalDelInventario = cantidadProductos * nuevoPrecio;
+    Console.WriteLine($"Valor Total del inventario actualizado: ${valorTotalDelInventario:N2}");
+}
+else
+{
+    Console.WriteLine("Error: debe ingresar un numer decimal");
+}
+
+
+
+Console.Write("Ingrese un comando (o 'salir' para terminar):");
 string? entrada = Console.ReadLine();
 
 if(string.IsNullOrWhiteSpace(entrada) || entrada.ToLower() == "salir")
